@@ -1,0 +1,39 @@
+<%- include('partials/header', { title: 'Dashboard' }) %>
+
+<h2>Dashboard (Today)</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Customer</th>
+      <th>Slot</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% orders.forEach(o => { %>
+      <tr>
+        <td><a href="/status/<%= o.id %>"><%= o.id %></a></td>
+        <td><%= o.customer_name %></td>
+        <td><%= o.slot_hhmm %></td>
+        <td><%= o.status %></td>
+        <td>
+          <form action="/dashboard/update-status" method="POST" class="inline">
+            <input type="hidden" name="order_id" value="<%= o.id %>">
+            <select name="status">
+              <option value="pending" <%= o.status==='pending'?'selected':'' %>>pending</option>
+              <option value="preparing" <%= o.status==='preparing'?'selected':'' %>>preparing</option>
+              <option value="ready" <%= o.status==='ready'?'selected':'' %>>ready</option>
+              <option value="completed" <%= o.status==='completed'?'selected':'' %>>completed</option>
+              <option value="cancelled" <%= o.status==='cancelled'?'selected':'' %>>cancelled</option>
+            </select>
+            <button class="btn">Update</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<%- include('partials/footer') %>
